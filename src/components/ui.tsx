@@ -1,7 +1,7 @@
 import { LoaderCircle, X } from 'lucide-react'
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
 
-export const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 disabled:bg-slate-100'
+export const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:bg-slate-100'
 
 export function Field({ label, error, children, hint }: { label: string; error?: string; children: ReactNode; hint?: string }) {
   return <label className="block"><span className="mb-1.5 block text-sm font-semibold text-slate-700">{label}</span>{children}{hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}{error && <span className="mt-1 block text-xs font-medium text-exit">{error}</span>}</label>
@@ -26,7 +26,7 @@ export function Modal({ open, title, onClose, children, size = 'md' }: { open: b
   </div>
 }
 
-export function Spinner({ label = 'Carregando...' }: { label?: string }) { return <div className="flex min-h-56 flex-col items-center justify-center gap-3 text-slate-500"><LoaderCircle className="h-7 w-7 animate-spin text-blue-600" /><span className="text-sm font-medium">{label}</span></div> }
+export function Spinner({ label = 'Carregando...' }: { label?: string }) { return <div className="flex min-h-56 flex-col items-center justify-center gap-3 text-slate-500"><LoaderCircle className="h-7 w-7 animate-spin text-brand" /><span className="text-sm font-medium">{label}</span></div> }
 
 export function EmptyState({ icon, title, description }: { icon: ReactNode; title: string; description: string }) { return <div className="flex min-h-52 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 p-6 text-center"><div className="mb-3 rounded-2xl bg-white p-3 text-slate-400 shadow-sm">{icon}</div><h3 className="font-bold text-slate-700">{title}</h3><p className="mt-1 max-w-sm text-sm text-slate-500">{description}</p></div> }
 

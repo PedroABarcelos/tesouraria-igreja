@@ -4,8 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#172554',
-        canvas: '#F5F7FA',
+        ink: '#183047',
+        canvas: '#F7F3ED',
+        brand: '#B97824',
+        cream: '#EAE0D2',
+        forest: '#20382F',
         entry: '#16856B',
         exit: '#D55745',
       },
