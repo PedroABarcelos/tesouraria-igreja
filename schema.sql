@@ -57,6 +57,18 @@ alter table public.categorias enable row level security;
 alter table public.lancamentos enable row level security;
 alter table public.configuracoes enable row level security;
 
+-- Concede privilégios SQL somente ao papel autenticado. O RLS abaixo
+-- continua sendo a camada que autoriza cada operação.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.categorias to authenticated;
+grant select, insert, update, delete on table public.lancamentos to authenticated;
+grant select, insert, update, delete on table public.configuracoes to authenticated;
+
+-- Garante que visitantes não autenticados não acessem os dados financeiros.
+revoke all on table public.categorias from anon;
+revoke all on table public.lancamentos from anon;
+revoke all on table public.configuracoes from anon;
+
 create policy "Usuários autenticados podem ler categorias" on public.categorias for select to authenticated using (auth.role() = 'authenticated');
 create policy "Usuários autenticados podem inserir categorias" on public.categorias for insert to authenticated with check (auth.role() = 'authenticated');
 create policy "Usuários autenticados podem editar categorias" on public.categorias for update to authenticated using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');

@@ -7,7 +7,7 @@ Aplicação React + Supabase para registrar entradas e saídas, acompanhar o cai
 1. Crie um projeto no Supabase.
 2. Execute `schema.sql` no **SQL Editor** do Supabase.
 3. Em **Authentication > Users**, cadastre manualmente os usuários autorizados.
-4. Copie `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
+4. Copie `.env.example` para `.env.local` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`.
 5. Execute `npm install` e `npm run dev`.
 
 ## Produção
