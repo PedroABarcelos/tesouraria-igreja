@@ -1,0 +1,18 @@
+{
+  "name": "BALM Church — Tesouraria",
+  "short_name": "BALM Tesouraria",
+  "description": "Controle de caixa e prestação de contas da BALM Church.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F3ED",
+  "theme_color": "#183047",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
