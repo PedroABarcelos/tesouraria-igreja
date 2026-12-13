@@ -35,7 +35,7 @@ export function Login() {
         <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full border-[72px] border-white/[0.035]" />
         <div className="absolute -bottom-40 -right-20 h-96 w-96 rounded-full bg-brand/10 blur-3xl" />
         <div className="relative grid w-full max-w-2xl grid-cols-[minmax(260px,360px)_1fr] items-center gap-10">
-          <img src="/brand/balm-church-poster.jpeg" alt="BALM Church — Cura para quem chegou cansado" className="w-full rounded-[2rem] shadow-2xl shadow-black/30 ring-1 ring-white/10" />
+          <img src={`${import.meta.env.BASE_URL}brand/balm-church-poster.jpeg`} alt="BALM Church — Cura para quem chegou cansado" className="w-full rounded-[2rem] shadow-2xl shadow-black/30 ring-1 ring-white/10" />
           <div className="text-white">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#D7A04A]">Tesouraria</p>
             <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight">Cuidar com clareza também faz parte da missão.</h1>
