@@ -11,7 +11,7 @@ export function Input(props: InputHTMLAttributes<HTMLInputElement>) { return <in
 export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) { return <select {...props} className={`${inputClass} appearance-none bg-[linear-gradient(45deg,transparent_50%,#64748b_50%),linear-gradient(135deg,#64748b_50%,transparent_50%)] bg-[position:calc(100%-18px)_50%,calc(100%-13px)_50%] bg-[size:5px_5px,5px_5px] bg-no-repeat pr-10 ${props.className ?? ''}`} /> }
 
 export function Button({ loading, variant = 'primary', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean; variant?: 'primary' | 'secondary' | 'danger' | 'ghost' }) {
-  const styles = { primary: 'bg-ink text-white hover:bg-blue-950', secondary: 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50', danger: 'bg-exit text-white hover:bg-red-700', ghost: 'text-slate-600 hover:bg-slate-100' }
+  const styles = { primary: 'bg-brand text-white shadow-sm hover:bg-blue-700', secondary: 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50', danger: 'bg-exit text-white hover:bg-red-700', ghost: 'text-slate-600 hover:bg-slate-100' }
   return <button {...props} disabled={props.disabled || loading} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${styles[variant]} ${props.className ?? ''}`}>{loading && <LoaderCircle className="h-4 w-4 animate-spin" />}{props.children}</button>
 }
 

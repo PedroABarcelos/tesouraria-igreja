@@ -1,12 +1,12 @@
 {
-  "name": "BALM Church — Tesouraria",
-  "short_name": "BALM Tesouraria",
-  "description": "Controle de caixa e prestação de contas da BALM Church.",
+  "name": "Clareza — Gestão Financeira",
+  "short_name": "Clareza",
+  "description": "Gestão financeira profissional para igrejas e organizações.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#F7F3ED",
-  "theme_color": "#183047",
+  "background_color": "#F4F7FB",
+  "theme_color": "#10253F",
   "icons": [
     {
       "src": "favicon.svg",

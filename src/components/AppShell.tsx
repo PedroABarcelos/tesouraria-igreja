@@ -8,9 +8,9 @@ import { TransactionForm } from './TransactionForm'
 import { Modal } from './ui'
 
 const nav = [
-  { to: '/', label: 'Visão geral', icon: BarChart3 },
+  { to: '/', label: 'Painel financeiro', icon: BarChart3 },
   { to: '/livro-caixa', label: 'Livro-caixa', icon: BookOpen },
-  { to: '/relatorio', label: 'Prestação de contas', icon: FileText },
+  { to: '/relatorio', label: 'Relatórios', icon: FileText },
   { to: '/configuracoes', label: 'Configurações', icon: Settings },
 ]
 
@@ -19,7 +19,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [newEntry, setNewEntry] = useState(false)
   const { signOut, user } = useAuth()
   const { configuracao } = useData()
-  const name = configuracao?.nome_igreja || 'BALM Church'
+  const name = configuracao?.nome_igreja || 'Sua organização'
 
   return (
     <div className="min-h-screen bg-canvas text-slate-800">
@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="relative flex min-h-28 items-center border-b border-white/10 px-6">
           <div className="min-w-0 flex-1">
             <BrandMark tone="light" compact />
-            <p className="mt-3 truncate text-xs font-medium tracking-wide text-cream/70">Tesouraria • {name}</p>
+            <p className="mt-3 truncate text-xs font-medium tracking-wide text-blue-100/70">{name}</p>
           </div>
           <button onClick={() => setMenu(false)} className="ml-auto rounded-lg p-2 text-cream/70 hover:bg-white/10 lg:hidden" aria-label="Fechar menu"><X /></button>
         </div>
@@ -48,8 +48,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="lg:pl-72">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-brand/15 bg-white/90 px-4 backdrop-blur md:px-8 lg:h-20">
           <button onClick={() => setMenu(true)} className="rounded-xl p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Abrir menu"><Menu /></button>
-          <div className="hidden lg:block"><p className="text-sm font-medium text-slate-500">Gestão financeira</p><p className="font-extrabold text-ink">{name}</p></div>
-          <button onClick={() => setNewEntry(true)} className="ml-auto inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#985E18]"><Plus className="h-4 w-4" /><span className="hidden sm:inline">Novo lançamento</span><span className="sm:hidden">Lançar</span></button>
+          <div className="hidden lg:block"><p className="text-sm font-medium text-slate-500">Ambiente financeiro</p><p className="font-extrabold text-ink">{name}</p></div>
+          <button onClick={() => setNewEntry(true)} className="ml-auto inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700"><Plus className="h-4 w-4" /><span className="hidden sm:inline">Novo lançamento</span><span className="sm:hidden">Lançar</span></button>
         </header>
         <main className="mx-auto max-w-[1500px] p-4 pb-24 md:p-8">{children}</main>
       </div>

@@ -27,7 +27,14 @@ export interface Lancamento {
 export interface Configuracao {
   id: number
   nome_igreja: string
+  documento: string | null
+  endereco: string | null
+  cidade: string | null
+  pastor_presidente: string | null
+  tesoureiro: string | null
+  data_inicio_atividade: string
   updated_at: string
 }
 
 export type LancamentoInput = Omit<Lancamento, 'id' | 'created_at' | 'updated_at' | 'categorias'>
+export type ConfiguracaoInput = Omit<Configuracao, 'id' | 'updated_at'>

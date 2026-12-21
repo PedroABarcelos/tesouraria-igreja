@@ -1,62 +1,68 @@
 <div align="center">
-  <img src="public/brand/balm-church-poster.jpeg" alt="BALM Church — Cura para quem chegou cansado" width="260" />
+  <img src="public/favicon.svg" alt="Clareza" width="92" />
 
-  # BALM Church — Tesouraria
+  # Clareza — Gestão Financeira
 
-  **Controle de caixa e prestação de contas simples, seguro e transparente.**
+  **Controle de caixa, conciliação e prestação de contas para igrejas e organizações.**
 
   [![Publicar no GitHub Pages](https://github.com/PedroABarcelos/tesouraria-igreja/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/PedroABarcelos/tesouraria-igreja/actions/workflows/deploy-pages.yml)
   ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
   ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-  ![Supabase](https://img.shields.io/badge/Supabase-Auth%20%2B%20Database-3FCF8E?logo=supabase&logoColor=white)
+  ![Supabase](https://img.shields.io/badge/Supabase-Auth%20%2B%20Database%20%2B%20Storage-3FCF8E?logo=supabase&logoColor=white)
   ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 
-  [**Abrir o aplicativo**](https://pedroabarcelos.github.io/tesouraria-igreja/) · [Ver código](https://github.com/PedroABarcelos/tesouraria-igreja)
+  [**Abrir a plataforma**](https://pedroabarcelos.github.io/tesouraria-igreja/) · [Ver código](https://github.com/PedroABarcelos/tesouraria-igreja)
 </div>
 
-## Sobre o projeto
+## Visão geral
 
-Aplicação web responsiva criada para a tesouraria da **BALM Church**. Ela organiza entradas e saídas, apresenta a situação do caixa em tempo real e gera uma prestação de contas mensal pronta para impressão ou PDF.
+O **Clareza** é uma plataforma web responsiva para administrar entradas, saídas, comprovantes e prestações de contas. A interface foi desenhada para uso diário por tesoureiros e lideranças, com foco em segurança, organização e transparência.
 
-O sistema foi pensado para funcionar bem no computador e no celular. No Android, pode ser instalado pela opção **Adicionar à tela inicial** do Google Chrome e usado como um aplicativo independente.
+A instalação atual atende uma organização por projeto Supabase. Nome, identificação, endereço, responsáveis e data de início são configuráveis, permitindo reutilizar a solução para diferentes igrejas sem alterar o código.
 
-## Funcionalidades
+## Principais recursos
 
-- Login protegido com e-mail e senha pelo Supabase Auth, sem cadastro público.
-- Dashboard com saldo atual, totais do mês, gráficos e movimentações recentes.
-- Lançamento rápido de entradas e saídas, com categorias, forma de pagamento e comprovante.
-- Livro-caixa completo com filtros, busca, edição e exclusão confirmada.
-- Prestação de contas mensal por categoria, saldo anterior e saldo final.
-- Relatório A4 com identidade da igreja e linhas de assinatura para pastor e tesoureiro.
-- Gerenciamento de categorias e nome da igreja.
-- Alteração de senha pelo próprio usuário autenticado.
-- Interface mobile-first, notificações e estados de carregamento.
-- Instalação no celular como Progressive Web App (PWA).
+- Dashboard executivo com saldo, receitas, despesas e gráficos.
+- Livro-caixa com busca e filtros por período, tipo, categoria e forma de pagamento.
+- Visão consolidada de todo o histórico, incluindo totais filtrados por pagamento.
+- Upload privado de imagens, PDFs, DOC e DOCX com limite de 10 MB.
+- Links temporários assinados para abrir comprovantes sem torná-los públicos.
+- Relatório institucional A4 com resumo executivo, percentuais, meios de pagamento, demonstrativo analítico e assinaturas.
+- Períodos limitados à data de início da organização.
+- Categorias personalizáveis e alteração segura de senha.
+- Login restrito, sem cadastro público.
+- Progressive Web App instalável no Android.
 
-## Tecnologias
+## Arquitetura e segurança
 
 | Camada | Tecnologias |
 | --- | --- |
-| Interface | React 19, Vite, TypeScript, Tailwind CSS |
-| Ícones e gráficos | Lucide React, Recharts |
-| Backend | Supabase Database e Supabase Auth |
-| Segurança | Row Level Security (RLS) em todas as tabelas |
+| Interface | React 19, Vite, TypeScript e Tailwind CSS |
+| Visualização | Lucide React e Recharts |
+| Dados | Supabase Postgres |
+| Arquivos | Supabase Storage com bucket privado |
+| Identidade | Supabase Auth |
 | Publicação | GitHub Actions e GitHub Pages |
 
-## Segurança e acesso
+As tabelas usam Row Level Security e só aceitam operações de usuários autenticados. O bucket `comprovantes` é privado; arquivos são acessados por URLs assinadas com validade curta. Arquivos `.env.local`, senhas e chaves administrativas não são versionados.
 
-Os usuários são criados manualmente pelo administrador no painel do Supabase. Não existe botão público de cadastro. As tabelas `categorias`, `lancamentos` e `configuracoes` têm RLS habilitada e só aceitam operações de usuários autenticados.
+## Configuração do banco
 
-As variáveis usadas no navegador são a URL do projeto e a chave **publishable** do Supabase. Elas identificam o projeto, mas não substituem autenticação nem contornam as políticas RLS. Chaves administrativas, senhas e o arquivo `.env.local` nunca devem ser enviados ao repositório.
+### Projeto novo
+
+Execute [`schema.sql`](schema.sql) no **SQL Editor** do Supabase. O arquivo cria tabelas, índices, RLS, categorias iniciais e o armazenamento privado.
+
+### Projeto criado na versão anterior
+
+Execute uma única vez [`migration_v2.sql`](migration_v2.sql). A migração preserva os dados existentes e adiciona:
+
+- dados institucionais e responsáveis;
+- data de início da operação;
+- bucket privado e políticas dos comprovantes.
+
+Depois, crie os usuários em **Authentication → Users**. O cadastro é exclusivamente administrativo.
 
 ## Executar localmente
-
-### Pré-requisitos
-
-- Node.js 24 ou superior
-- Uma conta e um projeto no Supabase
-
-### Configuração
 
 ```bash
 git clone https://github.com/PedroABarcelos/tesouraria-igreja.git
@@ -64,66 +70,45 @@ cd tesouraria-igreja
 npm install
 ```
 
-1. No Supabase, abra o **SQL Editor** e execute o arquivo [`schema.sql`](schema.sql).
-2. Em **Authentication → Users**, crie manualmente os usuários autorizados.
-3. Copie `.env.example` para `.env.local`.
-4. Preencha as variáveis públicas do projeto:
+Copie `.env.example` para `.env.local` e informe as variáveis públicas do projeto:
 
 ```env
 VITE_SUPABASE_URL=https://SEU-PROJETO.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=SUA_CHAVE_PUBLICA
 ```
 
-5. Inicie o ambiente de desenvolvimento:
-
 ```bash
-npm run dev
+npm run dev      # desenvolvimento
+npm run build    # validação e build de produção
+npm run preview  # prévia da build
+npm run lint     # qualidade do código
 ```
 
-## Comandos disponíveis
-
-```bash
-npm run dev      # ambiente de desenvolvimento
-npm run build    # valida os tipos e gera a versão de produção
-npm run preview  # visualiza a versão de produção localmente
-npm run lint     # verifica a qualidade do código
-```
-
-## Estrutura principal
+## Estrutura
 
 ```text
-tesouraria-igreja/
-├── .github/workflows/       # publicação automática no GitHub Pages
-├── public/                  # marca, ícone e manifesto PWA
+├── .github/workflows/       # publicação automática
+├── public/                  # ícone e manifesto PWA
 ├── src/
-│   ├── components/          # layout, formulário e elementos reutilizáveis
+│   ├── components/          # layout, formulário e UI
 │   ├── contexts/            # autenticação, dados e notificações
-│   ├── lib/                 # cliente Supabase e formatação
-│   ├── pages/               # dashboard, livro-caixa, relatório e configurações
-│   ├── App.tsx              # rotas protegidas
-│   └── main.tsx             # inicialização da aplicação
-├── .env.example             # modelo das variáveis de ambiente
-└── schema.sql               # banco de dados, políticas RLS e categorias iniciais
+│   ├── lib/                 # Supabase, períodos e formatação
+│   └── pages/               # painel, livro-caixa, relatório e configurações
+├── migration_v2.sql         # atualização de instalações existentes
+└── schema.sql               # instalação completa do banco
 ```
 
-## Publicação
+## Publicação e Android
 
-Cada envio para a branch `main` executa o workflow **Publicar no GitHub Pages**. Ele instala as dependências, valida e compila o projeto, envia o conteúdo de `dist` e publica automaticamente em:
+Cada push na branch `main` compila e publica automaticamente em:
 
 **https://pedroabarcelos.github.io/tesouraria-igreja/**
 
-As variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` precisam estar cadastradas em **Settings → Secrets and variables → Actions → Variables** no GitHub.
-
-## Uso no Android
-
-1. Abra o [aplicativo publicado](https://pedroabarcelos.github.io/tesouraria-igreja/) no Google Chrome.
-2. Toque no menu de três pontos.
-3. Escolha **Adicionar à tela inicial** ou **Instalar app**.
-4. Confirme. O ícone da BALM aparecerá junto aos outros aplicativos.
+No Android, abra o endereço no Chrome e escolha **Menu → Instalar app** ou **Adicionar à tela inicial**.
 
 ---
 
 <div align="center">
-  Desenvolvido para a <strong>BALM Church</strong><br />
-  <em>Cura para quem chegou cansado.</em>
+  <strong>Clareza Gestão Financeira</strong><br />
+  Tecnologia para organizações responsáveis.
 </div>

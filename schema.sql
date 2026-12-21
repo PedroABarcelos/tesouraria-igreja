@@ -32,6 +32,12 @@ create table public.lancamentos (
 create table public.configuracoes (
   id smallint primary key default 1 check (id = 1),
   nome_igreja text not null default 'Igreja Local' check (char_length(trim(nome_igreja)) between 2 and 150),
+  documento text,
+  endereco text,
+  cidade text,
+  pastor_presidente text,
+  tesoureiro text,
+  data_inicio_atividade date not null default date_trunc('month', current_date)::date,
   updated_at timestamptz not null default now()
 );
 
@@ -83,6 +89,25 @@ create policy "Usuários autenticados podem ler configurações" on public.confi
 create policy "Usuários autenticados podem inserir configurações" on public.configuracoes for insert to authenticated with check (auth.role() = 'authenticated');
 create policy "Usuários autenticados podem editar configurações" on public.configuracoes for update to authenticated using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
 create policy "Usuários autenticados podem excluir configurações" on public.configuracoes for delete to authenticated using (auth.role() = 'authenticated');
+
+-- Armazenamento privado de comprovantes. Os arquivos só podem ser acessados
+-- por usuários autenticados e são limitados a 10 MB.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'comprovantes',
+  'comprovantes',
+  false,
+  10485760,
+  array['image/jpeg', 'image/png', 'image/webp', 'application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']
+)
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+create policy "Usuários autenticados podem ler comprovantes" on storage.objects for select to authenticated using (bucket_id = 'comprovantes' and auth.role() = 'authenticated');
+create policy "Usuários autenticados podem enviar comprovantes" on storage.objects for insert to authenticated with check (bucket_id = 'comprovantes' and (storage.foldername(name))[1] = (select auth.uid()::text));
+create policy "Usuários autenticados podem excluir comprovantes" on storage.objects for delete to authenticated using (bucket_id = 'comprovantes' and auth.role() = 'authenticated');
 
 insert into public.configuracoes (id, nome_igreja) values (1, 'Igreja Local') on conflict (id) do nothing;
 

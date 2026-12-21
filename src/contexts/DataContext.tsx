@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { supabase } from '../lib/supabase'
-import type { Categoria, Configuracao, Lancamento, LancamentoInput } from '../types'
+import type { Categoria, Configuracao, ConfiguracaoInput, Lancamento, LancamentoInput } from '../types'
 import { useAuth } from './AuthContext'
 
 interface DataContextValue {
@@ -10,8 +10,8 @@ interface DataContextValue {
   loading: boolean
   refresh: () => Promise<void>
   saveLancamento: (input: LancamentoInput, id?: string) => Promise<void>
-  deleteLancamento: (id: string) => Promise<void>
-  saveChurchName: (nome: string) => Promise<void>
+  deleteLancamento: (lancamento: Lancamento) => Promise<void>
+  saveConfiguracao: (input: ConfiguracaoInput) => Promise<void>
   addCategoria: (nome: string, tipo: 'entrada' | 'saida') => Promise<void>
   toggleCategoria: (categoria: Categoria) => Promise<void>
 }
@@ -50,14 +50,18 @@ export function DataProvider({ children }: { children: ReactNode }) {
     await refresh()
   }
 
-  const deleteLancamento = async (id: string) => {
-    const { error } = await supabase.from('lancamentos').delete().eq('id', id)
+  const deleteLancamento = async (lancamento: Lancamento) => {
+    const { error } = await supabase.from('lancamentos').delete().eq('id', lancamento.id)
     if (error) throw error
+    if (lancamento.comprovante_url && !lancamento.comprovante_url.startsWith('http') && lancamento.comprovante_url.includes('/')) {
+      const { error: storageError } = await supabase.storage.from('comprovantes').remove([lancamento.comprovante_url])
+      if (storageError) console.error('Não foi possível remover o comprovante:', storageError)
+    }
     await refresh()
   }
 
-  const saveChurchName = async (nome_igreja: string) => {
-    const { error } = await supabase.from('configuracoes').upsert({ id: 1, nome_igreja, updated_at: new Date().toISOString() })
+  const saveConfiguracao = async (input: ConfiguracaoInput) => {
+    const { error } = await supabase.from('configuracoes').upsert({ id: 1, ...input, updated_at: new Date().toISOString() })
     if (error) throw error
     await refresh()
   }
@@ -74,7 +78,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     await refresh()
   }
 
-  return <DataContext.Provider value={{ categorias, lancamentos, configuracao, loading, refresh, saveLancamento, deleteLancamento, saveChurchName, addCategoria, toggleCategoria }}>{children}</DataContext.Provider>
+  return <DataContext.Provider value={{ categorias, lancamentos, configuracao, loading, refresh, saveLancamento, deleteLancamento, saveConfiguracao, addCategoria, toggleCategoria }}>{children}</DataContext.Provider>
 }
 
 export function useData() {
