@@ -21,7 +21,6 @@ export function Report() {
   const result = totalIn - totalOut
   const finalBalance = before + result
   const reference = months.find((item) => item.value === selectedMonth)?.label || selectedMonth
-  const documentCode = `PC-${selectedMonth.replace('-', '')}`
 
   const groupBy = (items: Lancamento[], key: (item: Lancamento) => string) => {
     const map = new Map<string, number>()
@@ -38,7 +37,7 @@ export function Report() {
       <header className="report-header bg-ink px-6 py-7 text-white sm:px-10">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
           <div><p className="text-xs font-bold uppercase tracking-[0.24em] text-blue-200">Relatório financeiro mensal</p><h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">{configuracao?.nome_igreja || 'Organização religiosa'}</h2><div className="mt-2 space-y-0.5 text-xs text-slate-300">{configuracao?.documento && <p>{configuracao.documento}</p>}{configuracao?.endereco && <p>{configuracao.endereco}</p>}{configuracao?.cidade && <p>{configuracao.cidade}</p>}</div></div>
-          <div className="sm:text-right"><BrandMark tone="light" compact className="sm:justify-end" /><p className="mt-4 text-xs font-semibold text-slate-300">Documento {documentCode}</p></div>
+          <div className="sm:text-right"><BrandMark tone="light" compact className="sm:justify-end" /></div>
         </div>
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5"><div><p className="text-xs uppercase tracking-wider text-slate-400">Competência</p><p className="mt-1 font-bold">{reference}</p></div><span className="inline-flex items-center gap-2 rounded-full bg-emerald-400/15 px-3 py-1.5 text-xs font-bold text-emerald-200"><CheckCircle2 className="h-4 w-4" />Consolidado para conferência</span></div>
       </header>
@@ -57,7 +56,7 @@ export function Report() {
         <section className="mt-10 rounded-xl border border-slate-200 p-5 text-sm leading-relaxed text-slate-600"><p>Declaramos, para os devidos fins, que as informações apresentadas neste relatório refletem os registros financeiros da organização no período indicado e foram disponibilizadas para conferência e aprovação dos responsáveis.</p></section>
 
         <footer className="signature-grid mt-24 grid grid-cols-1 gap-16 sm:grid-cols-2"><Signature name={configuracao?.pastor_presidente} role="Pastor Presidente" /><Signature name={configuracao?.tesoureiro} role="Tesoureiro(a)" /></footer>
-        <div className="print-date mt-10 flex items-center justify-between border-t border-slate-200 pt-4 text-[11px] text-slate-400"><span>{documentCode} • {configuracao?.nome_igreja || 'Organização religiosa'}</span><span>Emitido em {new Date().toLocaleDateString('pt-BR')} • Clareza Gestão Financeira</span></div>
+        <div className="print-date mt-10 flex items-center justify-between border-t border-slate-200 pt-4 text-[11px] text-slate-400"><span>{configuracao?.nome_igreja || 'Organização religiosa'}</span><span>Emitido em {new Date().toLocaleDateString('pt-BR')} • Clareza Gestão Financeira</span></div>
       </div>
     </article>
   </div>

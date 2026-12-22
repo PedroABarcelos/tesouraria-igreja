@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/favicon.svg" alt="Clareza" width="92" />
+  <img src="public/clareza-icon.svg" alt="Clareza" width="92" />
 
   # Clareza — Gestão Financeira
 
