@@ -60,7 +60,20 @@ Execute uma única vez [`migration_v2.sql`](migration_v2.sql). A migração pres
 - data de início da operação;
 - bucket privado e políticas dos comprovantes.
 
-Depois, crie os usuários em **Authentication → Users**. O cadastro é exclusivamente administrativo.
+### Permissões de acesso
+
+Execute também [`migration_v3.sql`](migration_v3.sql). Se já existir uma única conta confirmada com senha, ela recebe o perfil de tesoureiro. Em uma instalação nova, crie e confirme essa conta antes de executar a migração.
+
+Se já houver várias contas, execute primeiro o bloco inicial da migração, da criação da tabela de perfis até a política `clareza_perfil_proprio`, em uma transação própria. Em seguida, atribua a função ao tesoureiro pelo UUID da conta em **Authentication → Users** e execute a migração completa.
+
+Crie a conta do pastor em **Authentication → Users** e cadastre seu UUID no SQL Editor. Use `pastor` para consulta ou `tesoureiro` para edição.
+
+```sql
+insert into public.perfis_financeiros (usuario_id, perfil)
+values ('UUID_DA_CONTA', 'pastor');
+```
+
+O pastor tem acesso ao painel e aos relatórios. O livro-caixa, os comprovantes e as configurações são reservados ao tesoureiro. Contas sem perfil aguardam atribuição.
 
 ## Executar localmente
 

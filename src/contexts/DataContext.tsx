@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { supabase } from '../lib/supabase'
+import type { FinancialRole } from '../lib/access'
 import type { Categoria, Configuracao, ConfiguracaoInput, Lancamento, LancamentoInput } from '../types'
 import { useAuth } from './AuthContext'
 
@@ -18,7 +19,7 @@ interface DataContextValue {
 
 const DataContext = createContext<DataContextValue | null>(null)
 
-export function DataProvider({ children }: { children: ReactNode }) {
+export function DataProvider({ children, role }: { children: ReactNode; role: FinancialRole }) {
   const { user } = useAuth()
   const [categorias, setCategorias] = useState<Categoria[]>([])
   const [lancamentos, setLancamentos] = useState<Lancamento[]>([])
@@ -30,7 +31,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setLoading(true)
     const [cats, entries, settings] = await Promise.all([
       supabase.from('categorias').select('*').order('tipo').order('nome'),
-      supabase.from('lancamentos').select('*, categorias(id,nome,tipo)').order('data', { ascending: false }).order('created_at', { ascending: false }),
+      (role === 'tesoureiro'
+        ? supabase.from('lancamentos').select('*, categorias(id,nome,tipo)')
+        : supabase.from('lancamentos_consulta').select('*')
+      ).order('data', { ascending: false }).order('created_at', { ascending: false }).order('id', { ascending: false }),
       supabase.from('configuracoes').select('*').eq('id', 1).maybeSingle(),
     ])
     setLoading(false)
@@ -39,7 +43,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setCategorias((cats.data ?? []) as Categoria[])
     setLancamentos((entries.data ?? []) as Lancamento[])
     setConfiguracao(settings.data as Configuracao | null)
-  }, [user])
+  }, [user, role])
 
   useEffect(() => { refresh().catch(console.error) }, [refresh])
 
